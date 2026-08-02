@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>REST API Benchmark</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🚀 REST API Benchmark</h1>
+
+    <form action="/run" method="POST">
+
+        <input
+            type="text"
+            name="city"
+            placeholder="Enter city..."
+            value="{{ city if city else 'Hanoi' }}">
+
+        <button type="submit">
+
+            Run Benchmark
+
+        </button>
+
+    </form>
+
+    {% if benchmark %}
+
+    <div class="result-grid">
+
+        <div class="result-card without">
+
+            <h3>🐢 Without Cache</h3>
+
+            <p>{{ benchmark.without_total }} s</p>
+
+            <span>{{ benchmark.without_avg }} ms/request</span>
+
+        </div>
+
+        <div class="result-card with">
+
+            <h3>⚡ With Cache</h3>
+
+            <p>{{ benchmark.with_total }} s</p>
+
+            <span>{{ benchmark.with_avg }} ms/request</span>
+
+        </div>
+
+        <div class="result-card hit">
+
+            <h3>💾 Cache Hits</h3>
+
+            <p>{{ benchmark.cache_hits }}/100</p>
+
+        </div>
+
+        <div class="result-card speed">
+
+            <h3>🚀 Speedup</h3>
+
+            <p>{{ benchmark.speedup }}x</p>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

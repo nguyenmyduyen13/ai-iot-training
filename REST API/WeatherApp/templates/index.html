@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Weather Dashboard</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="phone">
+
+    <div class="top">
+
+        <h2>🌤 Thời tiết</h2>
+
+        <form action="/weather" method="POST">
+
+            <div class="search">
+
+                <input
+                    type="text"
+                    name="city"
+                    placeholder="Tìm thành phố..."
+                    required>
+
+                <button>
+
+                    🔍
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    {% if weather %}
+
+    <div class="weather-card">
+
+        <div class="city">
+
+            📍 {{ weather.city }}, {{ weather.country }}
+
+        </div>
+
+        <img
+            class="icon"
+            src="https://openweathermap.org/img/wn/{{ weather.icon }}@4x.png">
+
+        <div class="temp">
+
+            {{ weather.temp }}°C
+
+        </div>
+
+        <div class="feel">
+
+            Cảm giác như {{ weather.feels_like }}°C
+
+        </div>
+
+        <div class="desc">
+
+            {{ weather.description }}
+
+        </div>
+
+        <div class="mini">
+
+            <div>
+
+                💧
+
+                <span>{{ weather.humidity }}%</span>
+
+            </div>
+
+            <div>
+
+                💨
+
+                <span>{{ weather.wind }} m/s</span>
+
+            </div>
+
+            <div>
+
+                🌡
+
+                <span>{{ weather.pressure }}</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="detail">
+
+        <div class="row">
+
+            <span>💧 Độ ẩm</span>
+
+            <b>{{ weather.humidity }}%</b>
+
+        </div>
+
+        <div class="row">
+
+            <span>💨 Gió</span>
+
+            <b>{{ weather.wind }} m/s</b>
+
+        </div>
+
+        <div class="row">
+
+            <span>🌡 Áp suất</span>
+
+            <b>{{ weather.pressure }} hPa</b>
+
+        </div>
+
+        <div class="row">
+
+            <span>⚡ Source</span>
+
+            {% if weather.from_cache %}
+
+            <b>Cache</b>
+
+            {% else %}
+
+            <b>OpenWeather</b>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>
